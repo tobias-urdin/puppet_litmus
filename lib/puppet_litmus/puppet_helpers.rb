@@ -14,6 +14,7 @@ module PuppetLitmus::PuppetHelpers
   #  :manifest_file_location [Path] The place on the target system.
   #  :hiera_config [Path] The path to the hiera.yaml configuration on the target.
   #  :prefix_command [String] prefixes the puppet apply command; eg "export LANGUAGE='ja'".
+  #  :puppet_binary [String] puppet binary to use.
   #  :trace [Boolean] run puppet apply with the trace flag (defaults to `true`).
   #  :debug [Boolean] run puppet apply with the debug flag.
   #  :noop [Boolean] run puppet apply with the noop flag.
@@ -40,6 +41,7 @@ module PuppetLitmus::PuppetHelpers
   #  :manifest_file_location [Path] The place on the target system.
   #  :hiera_config [Path] The path to the hiera.yaml configuration on the target.
   #  :prefix_command [String] prefixes the puppet apply command; eg "export LANGUAGE='ja'".
+  #  :puppet_binary [String] puppet binary to use.
   #  :trace [Boolean] run puppet apply with the trace flag (defaults to `true`).
   #  :debug [Boolean] run puppet apply with the debug flag.
   #  :noop [Boolean] run puppet apply with the noop flag.
@@ -87,7 +89,8 @@ module PuppetLitmus::PuppetHelpers
              else
                'LC_ALL=en_US.UTF-8 '
              end
-    command_to_run = "#{locale}#{opts[:prefix_command]} puppet apply #{manifest_file_location}"
+    puppet_binary = opts[:puppet_binary] if opts[:puppet_binary] else 'puppet'
+    command_to_run = "#{locale}#{opts[:prefix_command]} #{puppet_binary} apply #{manifest_file_location}"
     command_to_run += ' --trace' if !opts[:trace].nil? && (opts[:trace] == true)
     command_to_run += " --modulepath #{Dir.pwd}/spec/fixtures/modules" if target_node_name == 'litmus_localhost'
     command_to_run += " --hiera_config='#{opts[:hiera_config]}'" unless opts[:hiera_config].nil?
